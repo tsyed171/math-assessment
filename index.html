@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Initial Math Assessment</title>
+  <style>
+    :root {
+      --desk: #e6e1d6;
+      --paper: #fff;
+      --ink: #1a1a1a;
+      --muted: #4d4d4d;
+      --blue: #0b5cab;
+      --pen: #d40000;
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+
+    button, input, select { font: inherit; color: inherit; }
+
+    button { cursor: pointer; }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .desk {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+    }
+
+    .sheet-rule {
+      height: 9px;
+      background: var(--blue);
+      border-bottom: 4px solid var(--pen);
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem) 1rem;
+    }
+
+    .subject {
+      margin: 0 0 0.15rem;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 { margin: 0; font-weight: 600; letter-spacing: 0; line-height: 1.15; }
+
+    h1 { font-size: clamp(2.4rem, 4vw, 3.4rem); }
+
+    h2 {
+      margin-bottom: 0.2rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lede, .sheet-body, .stage, .form-grid {
+      padding-right: clamp(1.25rem, 4vw, 3.5rem);
+      padding-left: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    .lede { margin: 0 0 1rem; color: var(--muted); }
+
+    .name-line, .level-line { margin: 0.35rem 0 0; font-size: 1rem; }
+
+    .name-line span {
+      display: inline-block;
+      min-width: min(32rem, 46vw);
+      min-height: 1.15em;
+      margin-left: 0.35rem;
+      border-bottom: 1px solid var(--ink);
+      vertical-align: bottom;
+    }
+
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0 clamp(1.25rem, 4vw, 3.5rem);
+      padding: 0.4rem 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .sheet-meta p { margin: 0; }
+
+    .timer-bar {
+      position: relative;
+      flex: 0 0 12rem;
+      padding: 0.28rem 0.4rem 0.48rem;
+      border: 2px solid var(--ink);
+      background: #fff;
+      text-align: center;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .clock { margin: 0; }
+
+    #seconds {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .unit { font-size: 0.72rem; }
+
+    .timer-bar.low {
+      border-color: var(--pen);
+      color: var(--pen);
+    }
+
+    .track {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: #ececec;
+    }
+
+    #timer-fill { width: 100%; height: 100%; background: var(--blue); }
+
+    .timer-bar.low #timer-fill { background: var(--pen); }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-top: 2rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .stage-form { width: 100%; }
+
+    .prompt {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem 1.1rem;
+    }
+
+    .expr {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0;
+    }
+
+    .num, #answer, .sign {
+      font-size: clamp(4rem, 12vw, 8.5rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    #answer {
+      width: 1.7em;
+      height: 1.15em;
+      padding: 0 0.08em 0.04em;
+      border: 4px solid var(--ink);
+      border-radius: 0;
+      background: #fff;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    #answer[aria-invalid="true"] { border-color: var(--pen); }
+
+    .form-grid {
+      flex: 1;
+      align-content: start;
+      display: grid;
+      gap: 1.35rem 2rem;
+      padding-top: 0.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    @media (min-width: 720px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: 1 / -1; }
+    }
+
+    .field { margin: 0; }
+
+    .label, legend {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    fieldset { border: 0; margin: 0; padding: 0; }
+
+    select, .time-input, .line-input {
+      width: 100%;
+      padding: 0.85rem 0.2rem;
+      border: 0;
+      border-bottom: 1.5px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1.5px solid var(--ink);
+    }
+
+    .choice {
+      position: relative;
+      padding: 0.9rem 0.4rem;
+      border-right: 1.5px solid var(--ink);
+      text-align: center;
+      background: #fff;
+    }
+
+    .choice:last-child { border-right: 0; }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      margin: 0;
+    }
+
+    .choice:focus-within,
+    .choice:has(input:checked) {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .hint { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.86rem; }
+
+    .error {
+      min-height: 1.2rem;
+      margin: 0.35rem 0 0;
+      color: var(--pen);
+      font-size: 0.92rem;
+    }
+
+    #setup-error:empty { min-height: 0; margin: 0; }
+
+    .primary, .ghost, .exit {
+      min-height: 2.5rem;
+      border-radius: 0;
+      padding: 0.45rem 0.9rem;
+      font-weight: 700;
+    }
+
+    .primary {
+      border: 2px solid var(--pen);
+      background: var(--pen);
+      color: #fff;
+    }
+
+    .primary:hover { background: #a80000; border-color: #a80000; }
+
+    .form-actions { display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; }
+
+    .form-actions .primary { width: auto; min-width: 12rem; min-height: 3.2rem; font-size: 1.15rem; }
+
+    .ghost {
+      border: 1.5px solid var(--ink);
+      background: #fff;
+    }
+
+    .ghost:hover { background: #f3f1ea; }
+
+    .exit {
+      border: 0;
+      background: transparent;
+      color: var(--pen);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 2.25rem;
+    }
+
+    .stage-form .primary,
+    .stage-form .ghost,
+    .stage-form .exit {
+      min-height: 3.4rem;
+      padding: 0.7rem 1.3rem;
+      font-size: 1.2rem;
+    }
+
+    .stage-form .primary { width: auto; min-width: 10rem; }
+
+    #results .sheet-top { align-items: center; }
+
+    #results h1 { margin-top: 0.8rem; font-size: 1.35rem; }
+
+    #score-percent { margin: 0.25rem 0 0; font-weight: 700; }
+
+    .score {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 6.6rem;
+      height: 6.6rem;
+      margin: 0;
+      border: 3px solid var(--pen);
+      border-radius: 50%;
+      color: var(--pen);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score .of { color: var(--pen); font-size: 1em; }
+
+    .sheet-body { flex: 1; padding-top: 0.6rem; padding-bottom: 2.5rem; }
+
+    .recap { margin: 0 0 0.7rem; color: var(--muted); }
+
+    .rule-note { margin: 0 0 1rem; font-size: 0.95rem; }
+
+    .lists { display: grid; gap: 1.1rem; }
+
+    @media (min-width: 720px) {
+      .lists { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    .panel {
+      padding: 0.55rem 0 0;
+      border: 0;
+      border-top: 3px solid var(--blue);
+      background: transparent;
+    }
+
+    .panel.incorrect { border-top-color: var(--pen); }
+
+    .results-list { list-style: none; margin: 0; padding: 0; }
+
+    .results-list li {
+      position: relative;
+      display: block;
+      padding: 0.55rem 0 0.55rem 1.35rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .results-list li:not(.empty)::before {
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      color: var(--pen);
+      font-weight: 700;
+    }
+
+    .panel.correct .results-list li:not(.empty)::before { content: "○"; }
+
+    .panel.incorrect .results-list li:not(.empty)::before { content: "×"; }
+
+    .results-list li.empty { display: block; color: var(--muted); }
+
+    .results-list li span { display: block; }
+
+    .detail { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    #again { margin-top: 1.15rem; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .mode-list {
+      display: grid;
+      gap: 1rem;
+      padding: 0.5rem clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
+    }
+
+    .mode-button {
+      display: block;
+      width: 100%;
+      padding: 1.2rem 1.15rem;
+      border: 2px solid var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+
+    .mode-button strong {
+      display: block;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 600;
+    }
+
+    .mode-button span { display: block; margin-top: 0.3rem; color: var(--muted); }
+
+    .mode-button.primary { background: var(--pen); border-color: var(--pen); color: #fff; }
+    .mode-button.primary span { color: #ffe8e8; }
+    .mode-button.primary:hover { background: #a80000; border-color: #a80000; }
+    .mode-button.ghost:hover { background: #f3f1ea; }
+
+    .choice.is-disabled { color: #8a8a8a; background: #f4f4f4; cursor: not-allowed; }
+
+    .practice-progress { margin: 0; font-variant-numeric: tabular-nums; }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      width: min(28rem, 100%);
+      margin: 1.5rem auto 0;
+    }
+
+    .option-btn {
+      min-height: 4.2rem;
+      border: 3px solid var(--ink);
+      background: #fff;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .option-btn:hover:not(:disabled) { background: #f3f1ea; }
+
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.is-correct {
+      background: #0e7a32;
+      border-color: #0e7a32;
+      color: #fff;
+      animation: correct-pop 0.55s ease;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--pen);
+      border-color: var(--pen);
+      color: #fff;
+    }
+
+    .practice-card.is-correct { animation: wash-green 0.7s ease; }
+    .practice-card.is-wrong { animation: wash-red 0.45s ease; }
+
+    @keyframes correct-pop {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 122, 50, 0.45); }
+      45% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(14, 122, 50, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 122, 50, 0); }
+    }
+
+    @keyframes wash-green {
+      0% { background: #d9f5e3; }
+      100% { background: transparent; }
+    }
+
+    @keyframes wash-red {
+      0% { background: #ffd9d9; }
+      100% { background: transparent; }
+    }
+
+    .feedback {
+      width: min(36rem, 100%);
+      margin: 1.25rem auto 0;
+      padding-top: 0.8rem;
+      border-top: 3px solid var(--ink);
+    }
+
+    .feedback.good { border-top-color: #0e7a32; }
+    .feedback.bad { border-top-color: var(--pen); }
+
+    .feedback h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .feedback.good h2 { color: #0e7a32; }
+    .feedback.bad h2 { color: var(--pen); }
+
+    .feedback p { margin: 0; }
+
+    .mark-correct { color: #0e7a32; }
+    .mark-wrong { color: var(--pen); }
+
+    .bank-item { padding-left: 0; }
+    .bank-item::before { content: none !important; }
+    .bank-eq { font-weight: 700; }
+    .bank-yours { color: var(--pen); }
+
+    #results .sheet { position: relative; }
+    #results .sheet-body { padding-bottom: 8.5rem; }
+
+    .class-note {
+      position: absolute;
+      right: clamp(1.25rem, 4vw, 3.5rem);
+      bottom: 1.25rem;
+      z-index: 2;
+      width: min(16rem, calc(100% - 2.5rem));
+      margin: 0;
+      padding: 0.7rem 0.8rem;
+      border: 2px solid var(--ink);
+      background: #fff8e8;
+      box-shadow: 4px 4px 0 var(--blue);
+    }
+
+    .class-note p { margin: 0; }
+    .class-note .kicker {
+      margin-bottom: 0.25rem;
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .result-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.15rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .option-btn.is-correct,
+      .practice-card.is-correct,
+      .practice-card.is-wrong { animation: none; }
+    }
+
+    @media (max-width: 560px) {
+      .sheet-top { flex-direction: column; }
+      .timer-bar { width: 100%; flex-basis: auto; }
+      .class-note { position: static; width: auto; margin-top: 1.25rem; box-shadow: none; }
+      #results .sheet-body { padding-bottom: 2.5rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <main>
+    <section id="home">
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math</p>
+              <h1>Initial assessment</h1>
+            </div>
+          </div>
+          <p class="lede">Choose a one-minute challenge or a short practice set.</p>
+          <div class="mode-list">
+            <button class="mode-button primary" id="go-challenge" type="button">
+              <strong>One-minute challenge</strong>
+              <span>Answer addition problems until the time box runs out.</span>
+            </button>
+            <button class="mode-button ghost" id="go-practice" type="button">
+              <strong>Practice</strong>
+              <span>Ten problems. Choose an answer, then see how to count it.</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="setup" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math</p>
+              <h1>Addition</h1>
+            </div>
+          </div>
+          <p class="lede">One-minute challenge. Fill in the sheet, then work one problem at a time until the time box runs out.</p>
+          <form id="setup-form" class="form-grid">
+            <div class="field span-2">
+              <label class="label" for="learner-name">Name</label>
+              <input class="line-input" id="learner-name" name="learner-name" type="text" maxlength="40" autocomplete="name">
+            </div>
+            <div class="field">
+              <label class="label" for="operation">Math operation</label>
+              <select id="operation" name="operation">
+                <option value="addition" selected>Addition</option>
+                <option value="subtraction" disabled>Subtraction (later version)</option>
+                <option value="multiplication" disabled>Multiplication (later version)</option>
+                <option value="division" disabled>Division (later version)</option>
+              </select>
+              <p class="hint">Only addition is built in this version.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="grade">Level</label>
+              <select id="grade" name="grade">
+                <option value="K">Kindergarten</option>
+                <option value="1">Grade 1</option>
+                <option value="2" selected>Grade 2</option>
+                <option value="3">Grade 3</option>
+                <option value="4">Grade 4</option>
+                <option value="5">Grade 5</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+              </select>
+              <p class="hint">Kindergarten and grade 1 use addends 0–5. Grade 2 uses sums up to 10. Grade 3 and above use addends 0–9.</p>
+            </div>
+            <fieldset class="span-2">
+              <legend>Number of digits</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="digits" value="single" checked> Single</label>
+                <label class="choice"><input type="radio" name="digits" value="double"> Double</label>
+                <label class="choice"><input type="radio" name="digits" value="mixed"> Mixed</label>
+              </div>
+              <p class="hint">Your choice is shown on the result. Every problem in this prototype is still a single digit.</p>
+            </fieldset>
+            <div class="field span-2">
+              <label class="label" for="time-limit">Time limit (seconds)</label>
+              <input class="time-input" id="time-limit" name="time-limit" type="number" inputmode="numeric" min="10" max="600" step="1" value="60" required>
+            </div>
+            <p id="setup-error" class="error span-2" role="alert"></p>
+            <div class="span-2 form-actions">
+              <button class="ghost" id="setup-home" type="button">Home</button>
+              <button class="primary" type="submit">Begin</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section id="test" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math · Addition</p>
+              <p class="name-line">Name <span id="sheet-name"></span></p>
+            </div>
+            <div class="timer-bar" id="timer-bar" role="timer" aria-live="off">
+              <span class="time-label">Time</span>
+              <p class="clock">
+                <span id="seconds">60</span>
+                <span class="unit" id="unit">seconds left</span>
+              </p>
+              <div class="track" aria-hidden="true"><div id="timer-fill"></div></div>
+            </div>
+          </div>
+          <div class="sheet-meta">
+            <p>Level <strong id="sheet-level">Grade 2</strong></p>
+            <p id="problem-count">No. 1</p>
+          </div>
+          <div class="stage">
+            <p class="sr-only" id="spoken" aria-live="polite"></p>
+            <form id="answer-form" class="stage-form">
+              <div class="prompt">
+                <p class="expr" aria-hidden="true">
+                  <span class="num" id="addend-a">0</span>
+                  <span class="sign">+</span>
+                  <span class="num" id="addend-b">0</span>
+                  <span class="sign">=</span>
+                </p>
+                <label class="sr-only" for="answer">Answer</label>
+                <input id="answer" name="answer" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
+              </div>
+              <p id="answer-error" class="error" role="alert"></p>
+              <div class="actions">
+                <button class="primary" type="submit">Answer</button>
+                <button class="ghost" id="skip" type="button">Skip</button>
+                <button class="exit" id="exit" type="button">Exit test</button>
+              </div>
+            </form>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math · Addition</p>
+              <p class="name-line">Name <span id="result-name"></span></p>
+              <p class="level-line">Level <strong id="result-level">Grade 2</strong></p>
+              <h1 id="results-heading" tabindex="-1">Score</h1>
+              <p id="score-percent">0% correct</p>
+            </div>
+            <p class="score"><span id="score-correct">0</span><span class="of">/<span id="score-total">0</span></span></p>
+          </div>
+          <div class="sheet-body">
+            <p class="recap" id="end-reason"></p>
+            <p class="recap" id="settings-recap"></p>
+            <p class="rule-note">Each problem has one fact category. A category is correct only when every problem in it was answered right. Skipped problems count as incorrect.</p>
+            <div class="lists">
+              <section class="panel correct" aria-labelledby="correct-heading">
+                <h2 id="correct-heading">Correct</h2>
+                <ul class="results-list" id="correct-list"></ul>
+              </section>
+              <section class="panel incorrect" aria-labelledby="incorrect-heading">
+                <h2 id="incorrect-heading">Incorrect</h2>
+                <ul class="results-list" id="incorrect-list"></ul>
+              </section>
+            </div>
+            <div class="result-actions">
+              <button class="ghost" id="results-home" type="button">Home</button>
+              <button class="primary" id="again" type="button">New sheet</button>
+            </div>
+          </div>
+          <aside class="class-note">
+            <p class="kicker">Compared with your class</p>
+            <p>You scored 4 points higher than others in your class.</p>
+          </aside>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice-setup" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math · Practice</p>
+              <h1>Choose a practice</h1>
+            </div>
+          </div>
+          <p class="lede">Pick an operation and a number of digits. This version only opens addition, one digit by one digit. You will get 10 questions.</p>
+          <form id="practice-form" class="form-grid">
+            <div class="field">
+              <label class="label" for="practice-operation">Math operation</label>
+              <select id="practice-operation" name="practice-operation">
+                <option value="addition" selected>Addition</option>
+                <option value="subtraction" disabled>Subtraction (later version)</option>
+                <option value="multiplication" disabled>Multiplication (later version)</option>
+                <option value="division" disabled>Division (later version)</option>
+              </select>
+              <p class="hint">Only addition can be practiced right now.</p>
+            </div>
+            <fieldset>
+              <legend>Number of digits</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="practice-digits" value="1x1" checked> 1 by 1</label>
+                <label class="choice is-disabled"><input type="radio" name="practice-digits" value="2x1" disabled> 2 by 1</label>
+                <label class="choice is-disabled"><input type="radio" name="practice-digits" value="2x2" disabled> 2 by 2</label>
+              </div>
+              <p class="hint">Only one digit by one digit is open.</p>
+            </fieldset>
+            <p id="practice-setup-error" class="error span-2" role="alert"></p>
+            <div class="span-2 form-actions">
+              <button class="ghost" id="practice-setup-home" type="button">Home</button>
+              <button class="primary" type="submit">Start practice</button>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math · Practice · Addition</p>
+              <h1 id="practice-heading" tabindex="-1">One digit by one digit</h1>
+            </div>
+          </div>
+          <div class="sheet-meta">
+            <p>10 questions</p>
+            <p class="practice-progress" id="practice-count">Question 1 of 10</p>
+          </div>
+          <div class="stage">
+            <p class="sr-only" id="practice-spoken" aria-live="polite"></p>
+            <div class="stage-form practice-card" id="practice-card">
+              <div class="prompt">
+                <p class="expr" id="practice-expr">
+                  <span class="num" id="practice-a">0</span>
+                  <span class="sign">+</span>
+                  <span class="num" id="practice-b">0</span>
+                  <span class="sign">=</span>
+                  <span class="num" id="practice-mark">?</span>
+                </p>
+              </div>
+              <div class="option-grid" id="option-grid" role="group" aria-label="Choose the answer"></div>
+              <div class="feedback" id="practice-feedback" hidden>
+                <h2 id="practice-feedback-title"></h2>
+                <p id="practice-feedback-body"></p>
+                <div class="actions">
+                  <button class="primary" id="practice-next" type="button" hidden>Next</button>
+                </div>
+              </div>
+              <div class="actions">
+                <button class="exit" id="practice-home" type="button">Home</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice-results" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math · Practice · Addition</p>
+              <p class="level-line">One digit by one digit · 10 questions</p>
+              <h1 id="practice-results-heading" tabindex="-1">Practice score</h1>
+              <p id="practice-score-percent">0% correct</p>
+            </div>
+            <p class="score"><span id="practice-score-correct">0</span><span class="of">/<span id="practice-score-total">10</span></span></p>
+          </div>
+          <div class="sheet-body">
+            <section class="panel incorrect" aria-labelledby="bank-heading">
+              <h2 id="bank-heading">Question bank</h2>
+              <p class="recap" id="bank-note">These are the questions you missed.</p>
+              <ul class="results-list" id="missed-list"></ul>
+            </section>
+            <div class="result-actions">
+              <button class="ghost" id="practice-results-home" type="button">Home</button>
+              <button class="primary" id="practice-again" type="button">Practice again</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="page">This assessment runs in the browser and needs JavaScript.</p>
+  </noscript>
+
+  <script>
+    const CATEGORIES = [
+      "Adding zero",
+      "Doubles",
+      "Adding one",
+      "Making ten",
+      "Near doubles",
+      "Sums under ten",
+      "Sums over ten"
+    ];
+
+    const screens = ["home", "setup", "test", "results", "practice-setup", "practice", "practice-results"];
+    const byId = (id) => document.getElementById(id);
+
+    let timerId = null;
+    let endsAt = 0;
+    let totalMs = 0;
+    let finished = false;
+    let problem = null;
+    let problemNumber = 0;
+    let stats = {};
+    let settings = null;
+    let endReason = "";
+
+    function categoryOf(a, b) {
+      const low = Math.min(a, b);
+      const high = Math.max(a, b);
+      const sum = a + b;
+      if (low === 0) return "Adding zero";
+      if (a === b) return "Doubles";
+      if (low === 1) return "Adding one";
+      if (sum === 10) return "Making ten";
+      if (high - low === 1) return "Near doubles";
+      if (sum < 10) return "Sums under ten";
+      return "Sums over ten";
+    }
+
+    function randomInt(min, max) {
+      return min + Math.floor(Math.random() * (max - min + 1));
+    }
+
+    function makeProblem(grade, previous) {
+      const early = grade === "K" || grade === "1";
+      const withinTen = early || grade === "2";
+      const max = early ? 5 : 9;
+
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        const a = randomInt(0, max);
+        const b = randomInt(0, max);
+        if (withinTen && a + b > 10) continue;
+        if (previous && a === previous.a && b === previous.b) continue;
+        return { a, b, answer: a + b, category: categoryOf(a, b) };
+      }
+
+      return { a: 2, b: 2, answer: 4, category: "Doubles" };
+    }
+
+    function gradeRange(grade) {
+      if (grade === "K" || grade === "1") return "addends from 0 to 5";
+      if (grade === "2") return "single-digit addends with sums up to 10";
+      return "addends from 0 to 9";
+    }
+
+    function show(name) {
+      screens.forEach((id) => {
+        byId(id).hidden = id !== name;
+      });
+      if (name === "results") byId("results-heading").focus();
+      if (name === "practice-results") byId("practice-results-heading").focus();
+      if (name === "test") byId("answer").focus();
+      if (name === "practice") byId("practice-heading").focus();
+    }
+
+    function record(category, outcome) {
+      if (!stats[category]) stats[category] = { correct: 0, wrong: 0, skipped: 0 };
+      stats[category][outcome] += 1;
+    }
+
+    function showProblem() {
+      if (finished) return;
+      problem = makeProblem(settings.grade, problem);
+      problemNumber += 1;
+      byId("addend-a").textContent = String(problem.a);
+      byId("addend-b").textContent = String(problem.b);
+      byId("problem-count").textContent = "No. " + problemNumber;
+      byId("spoken").textContent = "What is " + problem.a + " plus " + problem.b + "?";
+      const answer = byId("answer");
+      answer.value = "";
+      answer.setAttribute("aria-invalid", "false");
+      byId("answer-error").textContent = "";
+      if (!byId("test").hidden) answer.focus();
+    }
+
+    function tick() {
+      const remainingMs = endsAt - Date.now();
+      if (remainingMs <= 0) {
+        finish("time");
+        return;
+      }
+      const seconds = Math.ceil(remainingMs / 1000);
+      byId("seconds").textContent = String(seconds);
+      byId("unit").textContent = seconds === 1 ? "second left" : "seconds left";
+      byId("timer-fill").style.width = (remainingMs / totalMs) * 100 + "%";
+      byId("timer-bar").classList.toggle("low", seconds <= 10);
+    }
+
+    function startTest(event) {
+      event.preventDefault();
+      const seconds = Number(byId("time-limit").value);
+      const setupError = byId("setup-error");
+      if (!Number.isInteger(seconds) || seconds < 10 || seconds > 600) {
+        setupError.textContent = "Enter a time limit from 10 to 600 seconds.";
+        return;
+      }
+      setupError.textContent = "";
+
+      const gradeSelect = byId("grade");
+      const digits = document.querySelector('input[name="digits"]:checked').value;
+      settings = {
+        grade: gradeSelect.value,
+        gradeLabel: gradeSelect.selectedOptions[0].textContent,
+        digits: digits,
+        seconds: seconds,
+        name: byId("learner-name").value.trim()
+      };
+      byId("sheet-name").textContent = settings.name;
+      byId("sheet-level").textContent = settings.gradeLabel;
+
+      if (timerId) clearInterval(timerId);
+      finished = false;
+      problem = null;
+      problemNumber = 0;
+      stats = {};
+      totalMs = seconds * 1000;
+      endsAt = Date.now() + totalMs;
+      showProblem();
+      tick();
+      timerId = setInterval(tick, 200);
+      show("test");
+    }
+
+    function submitAnswer(event) {
+      event.preventDefault();
+      if (finished || !problem) return;
+      const raw = byId("answer").value.trim();
+      const error = byId("answer-error");
+      if (!/^\d+$/.test(raw)) {
+        error.textContent = "Enter a whole number, or skip this problem.";
+        byId("answer").setAttribute("aria-invalid", "true");
+        return;
+      }
+      record(problem.category, Number(raw) === problem.answer ? "correct" : "wrong");
+      showProblem();
+    }
+
+    function skipProblem() {
+      if (finished || !problem) return;
+      record(problem.category, "skipped");
+      showProblem();
+    }
+
+    function totals() {
+      const sum = { correct: 0, wrong: 0, skipped: 0, attempted: 0 };
+      Object.keys(stats).forEach((name) => {
+        sum.correct += stats[name].correct;
+        sum.wrong += stats[name].wrong;
+        sum.skipped += stats[name].skipped;
+      });
+      sum.attempted = sum.correct + sum.wrong + sum.skipped;
+      return sum;
+    }
+
+    function detailFor(entry) {
+      const parts = [entry.correct + " correct"];
+      if (entry.wrong) parts.push(entry.wrong + " wrong");
+      if (entry.skipped) parts.push(entry.skipped + " skipped");
+      return parts.join(" · ");
+    }
+
+    function fillList(listId, kind, emptyText) {
+      const list = byId(listId);
+      list.replaceChildren();
+      const rows = CATEGORIES.filter((name) => {
+        const entry = stats[name];
+        if (!entry) return false;
+        const clean = entry.correct > 0 && entry.wrong === 0 && entry.skipped === 0;
+        return kind === "correct" ? clean : !clean;
+      });
+
+      if (rows.length === 0) {
+        const item = document.createElement("li");
+        item.className = "empty";
+        item.textContent = emptyText;
+        list.append(item);
+        return;
+      }
+
+      rows.forEach((name) => {
+        const item = document.createElement("li");
+        const label = document.createElement("span");
+        const detail = document.createElement("span");
+        label.textContent = name;
+        detail.className = "detail";
+        detail.textContent = detailFor(stats[name]);
+        item.append(label, detail);
+        list.append(item);
+      });
+    }
+
+    function renderResults() {
+      const score = totals();
+      byId("result-name").textContent = settings.name;
+      byId("result-level").textContent = settings.gradeLabel;
+      byId("score-correct").textContent = String(score.correct);
+      byId("score-total").textContent = String(score.attempted);
+      if (score.attempted === 0) {
+        byId("score-percent").textContent = "No problems completed.";
+      } else {
+        const percent = Math.round((100 * score.correct) / score.attempted);
+        const pieces = [percent + "% correct"];
+        if (score.wrong) pieces.push(score.wrong + " wrong");
+        if (score.skipped) pieces.push(score.skipped + " skipped");
+        byId("score-percent").textContent = pieces.join(" · ");
+      }
+
+      byId("end-reason").textContent = endReason === "exit"
+        ? "You exited the test."
+        : "The time limit ran out.";
+
+      let recap = settings.gradeLabel + " · Addition · " + settings.seconds + "-second limit. Problems given: " + gradeRange(settings.grade) + ".";
+      if (settings.digits !== "single") {
+        recap += " You chose " + settings.digits + " digits. Every problem was still a single digit.";
+      }
+      byId("settings-recap").textContent = recap;
+
+      const noneAnswered = score.attempted === 0;
+      fillList("correct-list", "correct", noneAnswered ? "No problems answered." : "None.");
+      fillList("incorrect-list", "incorrect", noneAnswered ? "No problems answered." : "None. Every category you answered was correct.");
+    }
+
+    function finish(reason) {
+      if (finished) return;
+      finished = true;
+      if (timerId) clearInterval(timerId);
+      timerId = null;
+      endReason = reason;
+      byId("seconds").textContent = "0";
+      byId("unit").textContent = "seconds left";
+      byId("timer-fill").style.width = "0%";
+      renderResults();
+      show("results");
+    }
+
+    const PRACTICE_LENGTH = 10;
+    let practiceTimer = null;
+    let practice = null;
+
+    function explainCount(a, b) {
+      const sum = a + b;
+      const start = Math.max(a, b);
+      const count = Math.min(a, b);
+      if (count === 0) {
+        return "Adding zero leaves a number the same. " + a + " + " + b + " = " + sum + ".";
+      }
+      const steps = [];
+      for (let i = 1; i <= count; i += 1) steps.push(String(start + i));
+      const noun = count === 1 ? "number" : "numbers";
+      return "Start at " + start + " and count on " + count + " " + noun + ": " + steps.join(", ") + ". So " + a + " + " + b + " = " + sum + ".";
+    }
+
+    function shuffle(list) {
+      for (let i = list.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const hold = list[i];
+        list[i] = list[j];
+        list[j] = hold;
+      }
+      return list;
+    }
+
+    function choicesFor(answer) {
+      const set = new Set([answer]);
+      [1, -1, 2, -2, 3, -3, 4, -4].forEach((offset) => {
+        const value = answer + offset;
+        if (value >= 0 && value <= 18) set.add(value);
+      });
+      const choices = shuffle(Array.from(set));
+      const picked = [answer];
+      choices.forEach((value) => {
+        if (value !== answer && picked.length < 4) picked.push(value);
+      });
+      return shuffle(picked);
+    }
+
+    function makePracticeSet() {
+      const used = new Set();
+      const items = [];
+      while (items.length < PRACTICE_LENGTH) {
+        const a = randomInt(0, 9);
+        const b = randomInt(0, 9);
+        const key = a + "+" + b;
+        if (used.has(key)) continue;
+        used.add(key);
+        const answer = a + b;
+        items.push({ a, b, answer, choices: choicesFor(answer) });
+      }
+      return items;
+    }
+
+    function clearPracticeTimer() {
+      if (practiceTimer) clearTimeout(practiceTimer);
+      practiceTimer = null;
+    }
+
+    function renderPracticeQuestion() {
+      clearPracticeTimer();
+      const item = practice.items[practice.index];
+      practice.locked = false;
+      byId("practice-count").textContent = "Question " + (practice.index + 1) + " of " + PRACTICE_LENGTH;
+      byId("practice-a").textContent = String(item.a);
+      byId("practice-b").textContent = String(item.b);
+      const mark = byId("practice-mark");
+      mark.textContent = "?";
+      mark.className = "num";
+      const card = byId("practice-card");
+      card.classList.remove("is-correct", "is-wrong");
+      const feedback = byId("practice-feedback");
+      feedback.hidden = true;
+      feedback.classList.remove("good", "bad");
+      byId("practice-next").hidden = true;
+      byId("practice-spoken").textContent = "What is " + item.a + " plus " + item.b + "?";
+
+      const grid = byId("option-grid");
+      grid.replaceChildren();
+      item.choices.forEach((value) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-btn";
+        button.textContent = String(value);
+        button.addEventListener("click", () => choosePractice(value, button));
+        grid.append(button);
+      });
+    }
+
+    function choosePractice(value, button) {
+      if (!practice || practice.locked) return;
+      practice.locked = true;
+      const item = practice.items[practice.index];
+      const correct = value === item.answer;
+      byId("option-grid").querySelectorAll("button").forEach((choice) => {
+        choice.disabled = true;
+      });
+      button.classList.add(correct ? "is-correct" : "is-wrong");
+      const card = byId("practice-card");
+      card.classList.add(correct ? "is-correct" : "is-wrong");
+      const mark = byId("practice-mark");
+      mark.textContent = String(item.answer);
+      mark.classList.add(correct ? "mark-correct" : "mark-wrong");
+
+      const feedback = byId("practice-feedback");
+      feedback.hidden = false;
+      feedback.classList.add(correct ? "good" : "bad");
+      if (correct) {
+        practice.correct += 1;
+        byId("practice-feedback-title").textContent = "Correct";
+        byId("practice-feedback-body").textContent = item.a + " + " + item.b + " = " + item.answer + ".";
+        byId("practice-spoken").textContent = "Correct. " + item.a + " plus " + item.b + " is " + item.answer + ".";
+        practiceTimer = setTimeout(advancePractice, 1100);
+        return;
+      }
+
+      const explanation = explainCount(item.a, item.b);
+      practice.missed.push({ a: item.a, b: item.b, answer: item.answer, chosen: value, explanation });
+      byId("practice-feedback-title").textContent = "Not quite";
+      byId("practice-feedback-body").textContent = "The answer is " + item.answer + ". " + explanation;
+      byId("practice-next").hidden = false;
+      byId("practice-spoken").textContent = "Not quite. The answer is " + item.answer + ". " + explanation;
+      byId("practice-next").focus();
+    }
+
+    function advancePractice() {
+      clearPracticeTimer();
+      if (!practice) return;
+      if (practice.index >= practice.items.length - 1) {
+        renderPracticeResults();
+        show("practice-results");
+        return;
+      }
+      practice.index += 1;
+      renderPracticeQuestion();
+      const first = byId("option-grid").querySelector("button");
+      if (first) first.focus();
+    }
+
+    function renderPracticeResults() {
+      const correct = practice.correct;
+      const total = practice.items.length;
+      byId("practice-score-correct").textContent = String(correct);
+      byId("practice-score-total").textContent = String(total);
+      const percent = Math.round((100 * correct) / total);
+      byId("practice-score-percent").textContent = percent + "% correct";
+      const note = byId("bank-note");
+      const list = byId("missed-list");
+      list.replaceChildren();
+      if (practice.missed.length === 0) {
+        note.textContent = "You did not miss any questions.";
+        const item = document.createElement("li");
+        item.className = "empty";
+        item.textContent = "Nothing to review.";
+        list.append(item);
+        return;
+      }
+      note.textContent = "These are the questions you missed.";
+      practice.missed.forEach((miss) => {
+        const item = document.createElement("li");
+        item.className = "bank-item";
+        const equation = document.createElement("span");
+        equation.className = "bank-eq";
+        equation.textContent = miss.a + " + " + miss.b + " = " + miss.answer;
+        const yours = document.createElement("span");
+        yours.className = "bank-yours";
+        yours.textContent = "Your answer: " + miss.chosen;
+        const how = document.createElement("span");
+        how.className = "detail";
+        how.textContent = miss.explanation;
+        item.append(equation, yours, how);
+        list.append(item);
+      });
+    }
+
+    function startPractice(event) {
+      event.preventDefault();
+      const operation = byId("practice-operation").value;
+      const digits = document.querySelector('input[name="practice-digits"]:checked').value;
+      const error = byId("practice-setup-error");
+      if (operation !== "addition" || digits !== "1x1") {
+        error.textContent = "Only addition, one digit by one digit, is open.";
+        return;
+      }
+      error.textContent = "";
+      practice = {
+        items: makePracticeSet(),
+        index: 0,
+        correct: 0,
+        missed: [],
+        locked: false
+      };
+      renderPracticeQuestion();
+      show("practice");
+    }
+
+    function leavePractice() {
+      clearPracticeTimer();
+      show("home");
+    }
+
+    byId("setup-form").addEventListener("submit", startTest);
+    byId("answer-form").addEventListener("submit", submitAnswer);
+    byId("skip").addEventListener("click", skipProblem);
+    byId("exit").addEventListener("click", () => finish("exit"));
+    byId("again").addEventListener("click", () => show("setup"));
+    byId("go-challenge").addEventListener("click", () => show("setup"));
+    byId("go-practice").addEventListener("click", () => show("practice-setup"));
+    byId("setup-home").addEventListener("click", () => show("home"));
+    byId("results-home").addEventListener("click", () => show("home"));
+    byId("practice-form").addEventListener("submit", startPractice);
+    byId("practice-setup-home").addEventListener("click", () => show("home"));
+    byId("practice-next").addEventListener("click", advancePractice);
+    byId("practice-home").addEventListener("click", leavePractice);
+    byId("practice-results-home").addEventListener("click", () => show("home"));
+    byId("practice-again").addEventListener("click", () => show("practice-setup"));
+  </script>
+</body>
+</html>
