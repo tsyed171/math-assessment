@@ -449,6 +449,268 @@
     .mode-button.primary:hover { background: #a80000; border-color: #a80000; }
     .mode-button.ghost:hover { background: #f3f1ea; }
 
+    .goal {
+      margin: 0 clamp(1.25rem, 4vw, 3.5rem) 1.25rem;
+      padding: 1rem 1.1rem 1.15rem;
+      border: 2px solid var(--ink);
+      background: #f7f4ec;
+    }
+
+    .goal.in-sheet { margin: 0 0 1.15rem; }
+
+    .goal h2 {
+      margin: 0.1rem 0 0.35rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .goal-status { margin: 0; font-weight: 700; }
+
+    .goal-track {
+      height: 8px;
+      margin-top: 0.85rem;
+      border: 1px solid var(--ink);
+      background: #e4e0d6;
+    }
+
+    .goal-fill { width: 0; height: 100%; background: var(--blue); }
+
+    .goal.is-done { border-color: #0e7a32; }
+    .goal.is-done .goal-fill { background: #0e7a32; }
+
+    .dashboard-title {
+      margin: 0.2rem clamp(1.25rem, 4vw, 3.5rem) 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .op-grid {
+      display: grid;
+      gap: 0.8rem;
+      padding: 0 clamp(1.25rem, 4vw, 3.5rem) 0.4rem;
+    }
+
+    @media (min-width: 720px) {
+      .op-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .op-card {
+      display: block;
+      width: 100%;
+      padding: 1rem 1.05rem 1.05rem;
+      border: 2px solid var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+
+    .op-card:hover { background: #f7f4ec; }
+
+    .op-card.is-done { border-color: #0e7a32; }
+
+    .op-kicker {
+      display: block;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .op-card strong {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      font-weight: 600;
+    }
+
+    .op-now {
+      display: block;
+      min-height: 1.4em;
+      margin: 0.2rem 0 0.75rem;
+      color: var(--muted);
+    }
+
+    .op-track {
+      display: block;
+      height: 8px;
+      border: 1px solid var(--ink);
+      background: #e4e0d6;
+    }
+
+    .op-fill { display: block; width: 0; height: 100%; background: var(--blue); }
+    .op-card.op-subtraction .op-kicker { color: var(--pen); }
+    .op-card.op-subtraction .op-fill { background: var(--pen); }
+    .op-card.op-multiplication .op-kicker { color: #0e7a32; }
+    .op-card.op-multiplication .op-fill { background: #0e7a32; }
+    .op-card.op-division .op-kicker { color: #8a5a00; }
+    .op-card.op-division .op-fill { background: #8a5a00; }
+    .op-card.is-done .op-fill { background: #0e7a32; }
+
+    .op-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      margin: 0 clamp(1.25rem, 4vw, 3.5rem) 0.85rem;
+    }
+
+    @media (min-width: 720px) {
+      .op-switch { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .op-switch button {
+      min-height: 3.1rem;
+      padding: 0.4rem 0.45rem;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      font-weight: 700;
+    }
+
+    .op-switch button span { display: block; }
+    .op-switch .op-count {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .op-switch button[aria-pressed="true"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .op-switch button[aria-pressed="true"] .op-count { color: #d6e6f8; }
+    .op-switch button:hover:not([aria-pressed="true"]) { background: #f3f1ea; }
+
+    .path-summary { margin: 0.35rem 0 0; color: var(--muted); }
+
+    .path-list {
+      position: relative;
+      width: min(28rem, 100%);
+      margin: 0.4rem auto 1.25rem;
+      padding: 0.25rem 0 0.5rem;
+      list-style: none;
+    }
+
+    .path-step:not(:last-child)::after {
+      content: "";
+      width: 3px;
+      height: 0.9rem;
+      margin-top: 0.15rem;
+      background: #c8c2b4;
+    }
+
+    .path-step:has(.is-done)::after { background: #0e7a32; }
+
+    .path-step {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.15rem 0 0.35rem;
+    }
+
+    .node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 8.5rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+    }
+
+    .node-mark {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 4.6rem;
+      height: 4.6rem;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: #fff;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .node.is-done .node-mark {
+      background: #0e7a32;
+      border-color: #0e7a32;
+      color: #fff;
+    }
+
+    .node.is-current .node-mark {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      animation: node-pulse 1.6s ease-in-out infinite;
+    }
+
+    .node.is-locked .node-mark {
+      background: #eceae4;
+      border-color: #b9b4a8;
+      color: #6d675c;
+    }
+
+    .node.is-selected .node-mark { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+    .node-label {
+      display: block;
+      max-width: 8.5rem;
+      margin-top: 0.4rem;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .path-step.is-locked .node-label { color: #6d675c; font-weight: 600; }
+
+    .unit-panel {
+      margin: 0 clamp(1.25rem, 4vw, 3.5rem) 2rem;
+      padding: 1rem 1.1rem 1.15rem;
+      border: 2px solid var(--ink);
+      background: #f7f4ec;
+    }
+
+    .unit-panel h2 {
+      margin: 0 0 0.3rem;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .unit-panel p { margin: 0 0 0.45rem; }
+
+    .unit-panel .actions { justify-content: flex-start; margin-top: 0.8rem; }
+
+    .expr.is-wide .num,
+    .expr.is-wide .sign { font-size: clamp(2.2rem, 7vw, 4.2rem); }
+
+    @keyframes node-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(11, 92, 171, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(11, 92, 171, 0); }
+    }
+
+    .settings-title {
+      margin: 0.4rem 0 0;
+      padding-top: 0.9rem;
+      border-top: 3px solid var(--blue);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .settings-title.practice { border-top-color: var(--pen); }
+
     .choice.is-disabled { color: #8a8a8a; background: #f4f4f4; cursor: not-allowed; }
 
     .practice-progress { margin: 0; font-variant-numeric: tabular-nums; }
@@ -567,7 +829,8 @@
     @media (prefers-reduced-motion: reduce) {
       .option-btn.is-correct,
       .practice-card.is-correct,
-      .practice-card.is-wrong { animation: none; }
+      .practice-card.is-wrong,
+      .node.is-current .node-mark { animation: none; box-shadow: 0 0 0 6px rgba(11, 92, 171, 0.25); }
     }
 
     @media (max-width: 560px) {
@@ -588,20 +851,54 @@
           <div class="sheet-top">
             <div>
               <p class="subject">Math</p>
-              <h1>Initial assessment</h1>
+              <h1>Your learning</h1>
             </div>
+            <button class="ghost" id="go-settings" type="button">Settings</button>
           </div>
-          <p class="lede">Choose a one-minute challenge or a short practice set.</p>
+          <p class="lede">Progress is kept separately for each operation. You can switch operations whenever you want. Inside one operation, skills open in order.</p>
+          <section class="goal" id="daily-goal" aria-labelledby="goal-heading">
+            <p class="subject">Daily goal</p>
+            <h2 id="goal-heading">30 problems</h2>
+            <p class="goal-status" id="goal-status">There are 30 questions left until you hit the daily goal.</p>
+            <div class="goal-track" aria-hidden="true"><div class="goal-fill" id="goal-fill"></div></div>
+          </section>
+          <h2 class="dashboard-title">Operations</h2>
+          <div class="op-grid" id="op-grid"></div>
           <div class="mode-list">
             <button class="mode-button primary" id="go-challenge" type="button">
               <strong>One-minute challenge</strong>
-              <span>Answer addition problems until the time box runs out.</span>
-            </button>
-            <button class="mode-button ghost" id="go-practice" type="button">
-              <strong>Practice</strong>
-              <span>Ten problems. Choose an answer, then see how to count it.</span>
+              <span id="challenge-blurb">Answer addition problems for 60 seconds. Repeat it any time.</span>
             </button>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="path" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject" id="path-kicker">Math · Addition</p>
+              <h1 id="path-heading" tabindex="-1">Addition</h1>
+              <p class="path-summary" id="path-progress">0 of 8 skills complete</p>
+            </div>
+            <button class="ghost" id="path-home" type="button">All operations</button>
+          </div>
+          <p class="lede" id="path-note">Skills in this operation open in order. Other operations stay open. Test out if you already know the open skill. Review any finished skill. A wrong answer never takes a finished skill away.</p>
+          <div class="op-switch" id="op-switch" role="group" aria-label="Switch operation"></div>
+          <ol class="path-list" id="path-list"></ol>
+          <section class="unit-panel" id="unit-panel" aria-labelledby="unit-title">
+            <h2 id="unit-title">Adding zero</h2>
+            <p id="unit-detail"></p>
+            <p id="unit-status"></p>
+            <div class="actions">
+              <button class="primary" id="unit-start" type="button">Practice</button>
+              <button class="ghost" id="unit-testout" type="button">Test out</button>
+              <button class="exit" id="path-settings" type="button">Settings</button>
+            </div>
+          </section>
         </article>
       </div>
     </section>
@@ -616,13 +913,10 @@
               <h1>Addition</h1>
             </div>
           </div>
-          <p class="lede">One-minute challenge. Fill in the sheet, then work one problem at a time until the time box runs out.</p>
+          <p class="lede">One-minute challenge. Choose the operation and the number of digits.</p>
+          <p class="lede" id="assessment-saved">Using settings: Grade 2, 60 seconds.</p>
           <form id="setup-form" class="form-grid">
             <div class="field span-2">
-              <label class="label" for="learner-name">Name</label>
-              <input class="line-input" id="learner-name" name="learner-name" type="text" maxlength="40" autocomplete="name">
-            </div>
-            <div class="field">
               <label class="label" for="operation">Math operation</label>
               <select id="operation" name="operation">
                 <option value="addition" selected>Addition</option>
@@ -631,21 +925,6 @@
                 <option value="division" disabled>Division (later version)</option>
               </select>
               <p class="hint">Only addition is built in this version.</p>
-            </div>
-            <div class="field">
-              <label class="label" for="grade">Level</label>
-              <select id="grade" name="grade">
-                <option value="K">Kindergarten</option>
-                <option value="1">Grade 1</option>
-                <option value="2" selected>Grade 2</option>
-                <option value="3">Grade 3</option>
-                <option value="4">Grade 4</option>
-                <option value="5">Grade 5</option>
-                <option value="6">Grade 6</option>
-                <option value="7">Grade 7</option>
-                <option value="8">Grade 8</option>
-              </select>
-              <p class="hint">Kindergarten and grade 1 use addends 0–5. Grade 2 uses sums up to 10. Grade 3 and above use addends 0–9.</p>
             </div>
             <fieldset class="span-2">
               <legend>Number of digits</legend>
@@ -656,13 +935,10 @@
               </div>
               <p class="hint">Your choice is shown on the result. Every problem in this prototype is still a single digit.</p>
             </fieldset>
-            <div class="field span-2">
-              <label class="label" for="time-limit">Time limit (seconds)</label>
-              <input class="time-input" id="time-limit" name="time-limit" type="number" inputmode="numeric" min="10" max="600" step="1" value="60" required>
-            </div>
             <p id="setup-error" class="error span-2" role="alert"></p>
             <div class="span-2 form-actions">
               <button class="ghost" id="setup-home" type="button">Home</button>
+              <button class="ghost" id="setup-settings" type="button">Settings</button>
               <button class="primary" type="submit">Begin</button>
             </div>
           </form>
@@ -768,7 +1044,7 @@
               <h1>Choose a practice</h1>
             </div>
           </div>
-          <p class="lede">Pick an operation and a number of digits. This version only opens addition, one digit by one digit. You will get 10 questions.</p>
+          <p class="lede">Pick an operation and a number of digits. This version only opens addition, one digit by one digit.</p>
           <form id="practice-form" class="form-grid">
             <div class="field">
               <label class="label" for="practice-operation">Math operation</label>
@@ -792,6 +1068,7 @@
             <p id="practice-setup-error" class="error span-2" role="alert"></p>
             <div class="span-2 form-actions">
               <button class="ghost" id="practice-setup-home" type="button">Home</button>
+              <button class="ghost" id="practice-setup-settings" type="button">Settings</button>
               <button class="primary" type="submit">Start practice</button>
             </div>
           </form>
@@ -805,12 +1082,12 @@
           <div class="sheet-rule" aria-hidden="true"></div>
           <div class="sheet-top">
             <div>
-              <p class="subject">Math · Practice · Addition</p>
+              <p class="subject" id="practice-subject">Math · Practice · Addition</p>
               <h1 id="practice-heading" tabindex="-1">One digit by one digit</h1>
             </div>
           </div>
           <div class="sheet-meta">
-            <p>10 questions</p>
+            <p id="practice-length-label">10 questions</p>
             <p class="practice-progress" id="practice-count">Question 1 of 10</p>
           </div>
           <div class="stage">
@@ -819,7 +1096,7 @@
               <div class="prompt">
                 <p class="expr" id="practice-expr">
                   <span class="num" id="practice-a">0</span>
-                  <span class="sign">+</span>
+                  <span class="sign" id="practice-sign">+</span>
                   <span class="num" id="practice-b">0</span>
                   <span class="sign">=</span>
                   <span class="num" id="practice-mark">?</span>
@@ -848,14 +1125,21 @@
           <div class="sheet-rule" aria-hidden="true"></div>
           <div class="sheet-top">
             <div>
-              <p class="subject">Math · Practice · Addition</p>
-              <p class="level-line">One digit by one digit · 10 questions</p>
+              <p class="subject" id="practice-results-subject">Math · Practice · Addition</p>
+              <p class="level-line" id="practice-results-meta">One digit by one digit · 10 questions</p>
               <h1 id="practice-results-heading" tabindex="-1">Practice score</h1>
               <p id="practice-score-percent">0% correct</p>
             </div>
             <p class="score"><span id="practice-score-correct">0</span><span class="of">/<span id="practice-score-total">10</span></span></p>
           </div>
           <div class="sheet-body">
+            <p class="recap" id="practice-mastery"></p>
+            <section class="goal in-sheet" id="practice-goal" aria-labelledby="practice-goal-heading">
+              <p class="subject">Daily goal</p>
+              <h2 id="practice-goal-heading">30 problems</h2>
+              <p class="goal-status" id="practice-goal-status">There are 30 questions left until you hit the daily goal.</p>
+              <div class="goal-track" aria-hidden="true"><div class="goal-fill" id="practice-goal-fill"></div></div>
+            </section>
             <section class="panel incorrect" aria-labelledby="bank-heading">
               <h2 id="bank-heading">Question bank</h2>
               <p class="recap" id="bank-note">These are the questions you missed.</p>
@@ -863,9 +1147,63 @@
             </section>
             <div class="result-actions">
               <button class="ghost" id="practice-results-home" type="button">Home</button>
+              <button class="ghost" id="practice-back-path" type="button" hidden>Back to path</button>
               <button class="primary" id="practice-again" type="button">Practice again</button>
             </div>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="settings" hidden>
+      <div class="desk">
+        <article class="sheet">
+          <div class="sheet-rule" aria-hidden="true"></div>
+          <div class="sheet-top">
+            <div>
+              <p class="subject">Math</p>
+              <h1 id="settings-heading" tabindex="-1">Settings</h1>
+            </div>
+          </div>
+          <p class="lede">Set the assessment and the practice here. The start screens use these choices and will not ask for them again.</p>
+          <form id="settings-form" class="form-grid">
+            <h2 class="settings-title span-2">Assessment</h2>
+            <div class="field">
+              <label class="label" for="setting-duration">Duration (seconds)</label>
+              <input class="time-input" id="setting-duration" name="setting-duration" type="number" inputmode="numeric" min="10" max="600" step="1" value="60" required>
+              <p class="hint">The one-minute challenge uses this time. The default is 60 seconds.</p>
+            </div>
+            <div class="field">
+              <label class="label" for="setting-name">Name</label>
+              <input class="line-input" id="setting-name" name="setting-name" type="text" maxlength="40" autocomplete="name">
+            </div>
+            <div class="field span-2">
+              <label class="label" for="setting-grade">Grade level</label>
+              <select id="setting-grade" name="setting-grade">
+                <option value="K">Kindergarten</option>
+                <option value="1">Grade 1</option>
+                <option value="2" selected>Grade 2</option>
+                <option value="3">Grade 3</option>
+                <option value="4">Grade 4</option>
+                <option value="5">Grade 5</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+              </select>
+              <p class="hint">Kindergarten and grade 1 use addends 0–5. Grade 2 uses sums up to 10. Grade 3 and above use addends 0–9.</p>
+            </div>
+            <h2 class="settings-title practice span-2">Practice</h2>
+            <div class="field span-2">
+              <label class="label" for="setting-count">Problem amount</label>
+              <input class="time-input" id="setting-count" name="setting-count" type="number" inputmode="numeric" min="1" max="30" step="1" value="10" required>
+              <p class="hint">Practice on a skill starts with this many problems. The default is 10. Test-out is always 5 problems. The daily goal stays 30.</p>
+            </div>
+            <p id="settings-error" class="error span-2" role="alert"></p>
+            <div class="span-2 form-actions">
+              <button class="ghost" id="settings-home" type="button">Home</button>
+              <button class="primary" type="submit">Save</button>
+            </div>
+          </form>
         </article>
       </div>
     </section>
@@ -886,7 +1224,489 @@
       "Sums over ten"
     ];
 
-    const screens = ["home", "setup", "test", "results", "practice-setup", "practice", "practice-results"];
+    const screens = ["home", "path", "setup", "test", "results", "practice-setup", "practice", "practice-results", "settings"];
+
+    const OPS = {
+      addition: { label: "Addition", sign: "+", word: "plus" },
+      subtraction: { label: "Subtraction", sign: "−", word: "minus" },
+      multiplication: { label: "Multiplication", sign: "×", word: "times" },
+      division: { label: "Division", sign: "÷", word: "divided by" }
+    };
+
+    const PATHS = {
+      addition: [
+        { id: "add-zero", title: "Adding zero", detail: "A number plus zero stays the same." },
+        { id: "add-one", title: "Adding one", detail: "Count on by one." },
+        { id: "add-doubles", title: "Doubles", detail: "Add a number to itself." },
+        { id: "add-within", title: "Sums within ten", detail: "Add two numbers and stay at 10 or below." },
+        { id: "add-ten", title: "Making ten", detail: "Find the pairs that add to 10." },
+        { id: "add-near", title: "Near doubles", detail: "Use a double, then adjust by one." },
+        { id: "add-over", title: "Past ten", detail: "Single-digit sums from 11 to 18." },
+        { id: "add-2d", title: "Two digits", detail: "Add a one-digit number to a two-digit number." }
+      ],
+      subtraction: [
+        { id: "sub-zero", title: "Subtract zero", detail: "Taking away zero leaves a number the same." },
+        { id: "sub-one", title: "Subtract one", detail: "Count back by one." },
+        { id: "sub-same", title: "Subtract itself", detail: "A number minus itself is zero." },
+        { id: "sub-within", title: "Within ten", detail: "Subtract from a number up to 10." },
+        { id: "sub-from-ten", title: "Subtract from ten", detail: "Take a number away from 10." },
+        { id: "sub-near", title: "Near doubles", detail: "Subtract using a nearby double." },
+        { id: "sub-across", title: "Across ten", detail: "Subtract from the teens and cross ten." },
+        { id: "sub-2d", title: "Two digits", detail: "Subtract a one-digit number from a two-digit number." }
+      ],
+      multiplication: [
+        { id: "mul-0", title: "Multiply by zero", detail: "Any number times zero is zero." },
+        { id: "mul-1", title: "Multiply by one", detail: "Any number times one stays the same." },
+        { id: "mul-2", title: "Twos", detail: "Multiply by 2." },
+        { id: "mul-5", title: "Fives", detail: "Multiply by 5." },
+        { id: "mul-10", title: "Tens", detail: "Multiply by 10." },
+        { id: "mul-small", title: "Facts through five", detail: "Factors from 0 through 5." },
+        { id: "mul-full", title: "Facts through nine", detail: "Factors from 0 through 9." },
+        { id: "mul-2d", title: "Two digits", detail: "A teen or twelve times a one-digit number." }
+      ],
+      division: [
+        { id: "div-1", title: "Divide by one", detail: "Dividing by 1 leaves a number the same." },
+        { id: "div-2", title: "Halves", detail: "Divide by 2." },
+        { id: "div-5", title: "Divide by five", detail: "Split into groups of 5." },
+        { id: "div-10", title: "Divide by ten", detail: "Split into groups of 10." },
+        { id: "div-small", title: "Facts through five", detail: "Divisors from 1 through 5." },
+        { id: "div-full", title: "Facts through nine", detail: "Divisors from 1 through 9." }
+      ]
+    };
+
+    const UNIT_POOLS = {};
+    const MASTERY_PERCENT = 80;
+    const TESTOUT_LENGTH = 5;
+    let pathOp = "addition";
+    let pathUnitId = null;
+
+    function range(min, max) {
+      const values = [];
+      for (let n = min; n <= max; n += 1) values.push(n);
+      return values;
+    }
+
+    function uniqueFacts(items) {
+      const seen = new Set();
+      return items.filter((item) => {
+        const key = item.a + ":" + item.b;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    function buildPools() {
+      function add(id, items) {
+        UNIT_POOLS[id] = uniqueFacts(items);
+      }
+
+      add("add-zero", range(0, 9).map((n) => ({ a: n, b: 0, answer: n })).concat(range(1, 9).map((n) => ({ a: 0, b: n, answer: n }))));
+      add("add-one", range(0, 9).flatMap((n) => {
+        const items = [{ a: n, b: 1, answer: n + 1 }];
+        if (n !== 1) items.push({ a: 1, b: n, answer: n + 1 });
+        return items;
+      }));
+      add("add-doubles", range(0, 9).map((n) => ({ a: n, b: n, answer: n + n })));
+      add("add-within", range(1, 9).flatMap((a) => range(1, 9).filter((b) => a + b <= 10).map((b) => ({ a, b, answer: a + b }))));
+      add("add-ten", range(0, 10).map((n) => ({ a: n, b: 10 - n, answer: 10 })));
+      add("add-near", range(1, 8).flatMap((n) => [
+        { a: n, b: n + 1, answer: n + n + 1 },
+        { a: n + 1, b: n, answer: n + n + 1 }
+      ]));
+      add("add-over", range(2, 9).flatMap((a) => range(2, 9).filter((b) => a + b >= 11).map((b) => ({ a, b, answer: a + b }))));
+      add("add-2d", range(10, 30).flatMap((a) => range(1, 9).map((b) => ({ a, b, answer: a + b }))));
+
+      add("sub-zero", range(0, 12).map((n) => ({ a: n, b: 0, answer: n })));
+      add("sub-one", range(1, 12).map((n) => ({ a: n, b: 1, answer: n - 1 })));
+      add("sub-same", range(0, 12).map((n) => ({ a: n, b: n, answer: 0 })));
+      add("sub-within", range(1, 10).flatMap((a) => range(1, a).map((b) => ({ a, b, answer: a - b }))));
+      add("sub-from-ten", range(0, 10).map((b) => ({ a: 10, b, answer: 10 - b })));
+      add("sub-near", range(2, 8).flatMap((n) => {
+        const left = n + n;
+        return [
+          { a: left, b: n + 1, answer: left - (n + 1) },
+          { a: left + 1, b: n, answer: left + 1 - n }
+        ];
+      }));
+      add("sub-across", range(11, 18).flatMap((a) => range(2, 9).filter((b) => b > a - 10).map((b) => ({ a, b, answer: a - b }))));
+      add("sub-2d", range(11, 30).flatMap((a) => range(1, 9).map((b) => ({ a, b, answer: a - b }))));
+
+      add("mul-0", range(0, 10).map((n) => ({ a: n, b: 0, answer: 0 })).concat(range(1, 10).map((n) => ({ a: 0, b: n, answer: 0 }))));
+      add("mul-1", range(0, 10).flatMap((n) => {
+        const items = [{ a: n, b: 1, answer: n }];
+        if (n !== 1) items.push({ a: 1, b: n, answer: n });
+        return items;
+      }));
+      add("mul-2", range(0, 10).map((n) => ({ a: n, b: 2, answer: n * 2 })));
+      add("mul-5", range(0, 10).map((n) => ({ a: n, b: 5, answer: n * 5 })));
+      add("mul-10", range(0, 10).map((n) => ({ a: n, b: 10, answer: n * 10 })));
+      add("mul-small", range(0, 5).flatMap((a) => range(0, 5).map((b) => ({ a, b, answer: a * b }))));
+      add("mul-full", range(0, 9).flatMap((a) => range(0, 9).map((b) => ({ a, b, answer: a * b }))));
+      add("mul-2d", range(10, 12).flatMap((a) => range(2, 9).map((b) => ({ a, b, answer: a * b }))));
+
+      add("div-1", range(0, 12).map((n) => ({ a: n, b: 1, answer: n })));
+      add("div-2", range(0, 12).map((n) => ({ a: n * 2, b: 2, answer: n })));
+      add("div-5", range(0, 12).map((n) => ({ a: n * 5, b: 5, answer: n })));
+      add("div-10", range(0, 12).map((n) => ({ a: n * 10, b: 10, answer: n })));
+      add("div-small", range(1, 5).flatMap((quotient) => range(1, 5).map((b) => ({ a: quotient * b, b, answer: quotient }))));
+      add("div-full", range(1, 9).flatMap((quotient) => range(1, 9).map((b) => ({ a: quotient * b, b, answer: quotient }))));
+
+      Object.keys(PATHS).forEach((op) => {
+        PATHS[op].forEach((unit) => {
+          if (!UNIT_POOLS[unit.id] || UNIT_POOLS[unit.id].length === 0) {
+            throw new Error("Missing problems for " + unit.id);
+          }
+        });
+      });
+    }
+
+    buildPools();
+
+    const GRADE_LABELS = {
+      K: "Kindergarten",
+      1: "Grade 1",
+      2: "Grade 2",
+      3: "Grade 3",
+      4: "Grade 4",
+      5: "Grade 5",
+      6: "Grade 6",
+      7: "Grade 7",
+      8: "Grade 8"
+    };
+
+    const DAILY_GOAL = 30;
+    const STORAGE_KEY = "math-minute-progress";
+    let memoryPrefs = null;
+
+    function todayKey() {
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return now.getFullYear() + "-" + month + "-" + day;
+    }
+
+    function defaultPrefs() {
+      return {
+        name: "",
+        grade: "2",
+        seconds: 60,
+        practiceCount: 10,
+        goalDate: todayKey(),
+        completedToday: 0,
+        mastered: [],
+        best: {}
+      };
+    }
+
+    function clampInt(value, min, max, fallback) {
+      const number = Number(value);
+      if (!Number.isInteger(number) || number < min || number > max) return fallback;
+      return number;
+    }
+
+    function readStored() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      } catch (error) {
+        return memoryPrefs;
+      }
+    }
+
+    function writeStored(prefs) {
+      memoryPrefs = prefs;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+      } catch (error) {
+        /* The in-memory copy still works for this visit. */
+      }
+    }
+
+    function loadPrefs() {
+      const stored = readStored();
+      const prefs = Object.assign(defaultPrefs(), stored || {});
+      let changed = !stored;
+      if (prefs.goalDate !== todayKey()) {
+        prefs.goalDate = todayKey();
+        prefs.completedToday = 0;
+        changed = true;
+      }
+      const seconds = clampInt(prefs.seconds, 10, 600, 60);
+      const practiceCount = clampInt(prefs.practiceCount, 1, 30, 10);
+      const completedToday = clampInt(prefs.completedToday, 0, DAILY_GOAL, 0);
+      const grade = GRADE_LABELS[prefs.grade] ? String(prefs.grade) : "2";
+      const name = String(prefs.name || "").trim().slice(0, 40);
+      if (seconds !== prefs.seconds || practiceCount !== prefs.practiceCount || completedToday !== prefs.completedToday || grade !== String(prefs.grade) || name !== prefs.name) {
+        changed = true;
+      }
+      prefs.seconds = seconds;
+      prefs.practiceCount = practiceCount;
+      prefs.completedToday = completedToday;
+      prefs.grade = grade;
+      prefs.name = name;
+      if (!Array.isArray(prefs.mastered)) {
+        prefs.mastered = [];
+        changed = true;
+      }
+      const mastered = [];
+      prefs.mastered.forEach((id) => {
+        if (knownUnitKey(id) && mastered.indexOf(id) === -1) mastered.push(id);
+      });
+      if (mastered.length !== prefs.mastered.length) changed = true;
+      prefs.mastered = mastered;
+      if (!prefs.best || typeof prefs.best !== "object" || Array.isArray(prefs.best)) {
+        prefs.best = {};
+        changed = true;
+      }
+      Object.keys(prefs.best).forEach((key) => {
+        const score = Number(prefs.best[key]);
+        if (!knownUnitKey(key) || !Number.isFinite(score)) {
+          delete prefs.best[key];
+          changed = true;
+          return;
+        }
+        const clamped = Math.max(0, Math.min(100, Math.round(score)));
+        if (clamped !== prefs.best[key]) {
+          prefs.best[key] = clamped;
+          changed = true;
+        }
+      });
+      if (changed) writeStored(prefs);
+      return prefs;
+    }
+
+    function unitKey(op, id) {
+      return op + ":" + id;
+    }
+
+    function knownUnitKey(key) {
+      if (typeof key !== "string") return false;
+      const split = key.indexOf(":");
+      if (split < 1) return false;
+      const op = key.slice(0, split);
+      const id = key.slice(split + 1);
+      return PATHS[op] && PATHS[op].some((unit) => unit.id === id);
+    }
+
+    function isMastered(prefs, op, id) {
+      return prefs.mastered.indexOf(unitKey(op, id)) !== -1;
+    }
+
+    function skillProgress(op, prefs) {
+      const units = PATHS[op];
+      const done = units.filter((unit) => isMastered(prefs, op, unit.id)).length;
+      const current = units.find((unit) => !isMastered(prefs, op, unit.id)) || null;
+      return { done, total: units.length, current };
+    }
+
+    function unitState(op, index, prefs) {
+      const units = PATHS[op];
+      if (isMastered(prefs, op, units[index].id)) return "done";
+      const openIndex = units.findIndex((unit) => !isMastered(prefs, op, unit.id));
+      return index === openIndex ? "current" : "locked";
+    }
+
+    function saveUnitScore(op, id, percent) {
+      const prefs = loadPrefs();
+      const key = unitKey(op, id);
+      const best = Number(prefs.best[key]) || 0;
+      if (percent > best) prefs.best[key] = percent;
+      let newly = false;
+      const passed = percent >= MASTERY_PERCENT;
+      if (passed && prefs.mastered.indexOf(key) === -1) {
+        prefs.mastered.push(key);
+        newly = true;
+      }
+      writeStored(prefs);
+      return { passed, newly, best: Number(prefs.best[key]) || percent };
+    }
+
+    function questionWord(count) {
+      return count === 1 ? "question" : "questions";
+    }
+
+    function questionsLeftText(completed) {
+      const left = DAILY_GOAL - completed;
+      if (left <= 0) return "You hit the daily goal.";
+      const word = questionWord(left);
+      if (completed === 0) return "There are " + left + " " + word + " left until you hit the daily goal.";
+      return "There are only " + left + " " + word + " left until you hit the daily goal.";
+    }
+
+    function paintGoal(statusId, fillId) {
+      const prefs = loadPrefs();
+      const status = byId(statusId);
+      if (!status) return;
+      status.textContent = questionsLeftText(prefs.completedToday);
+      const fill = byId(fillId);
+      if (fill) fill.style.width = (prefs.completedToday / DAILY_GOAL) * 100 + "%";
+      const section = status.closest(".goal");
+      if (section) section.classList.toggle("is-done", prefs.completedToday >= DAILY_GOAL);
+    }
+
+    function paintHome() {
+      const prefs = loadPrefs();
+      paintGoal("goal-status", "goal-fill");
+      byId("challenge-blurb").textContent = "Answer addition problems for " + prefs.seconds + " seconds. Repeat it any time.";
+      const grid = byId("op-grid");
+      grid.replaceChildren();
+      Object.keys(OPS).forEach((op) => {
+        const progress = skillProgress(op, prefs);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "op-card op-" + op + (progress.done === progress.total ? " is-done" : "");
+        button.setAttribute("data-op", op);
+        const kicker = document.createElement("span");
+        kicker.className = "op-kicker";
+        kicker.textContent = OPS[op].label;
+        const strong = document.createElement("strong");
+        strong.textContent = progress.done + " of " + progress.total + " skills";
+        const now = document.createElement("span");
+        now.className = "op-now";
+        now.textContent = progress.current ? "Up next: " + progress.current.title : "All skills complete";
+        const track = document.createElement("span");
+        track.className = "op-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "op-fill";
+        fill.style.width = (progress.done / progress.total) * 100 + "%";
+        track.append(fill);
+        button.append(kicker, strong, now, track);
+        const status = progress.current ? "Up next, " + progress.current.title : "All skills complete";
+        button.setAttribute("aria-label", OPS[op].label + ", " + progress.done + " of " + progress.total + " skills. " + status);
+        grid.append(button);
+      });
+    }
+
+    function paintPath(options) {
+      const prefs = loadPrefs();
+      const units = PATHS[pathOp];
+      if (!units.some((unit) => unit.id === pathUnitId)) {
+        const progress = skillProgress(pathOp, prefs);
+        pathUnitId = (progress.current || units[units.length - 1]).id;
+      }
+      const progress = skillProgress(pathOp, prefs);
+      byId("path-kicker").textContent = "Math · " + OPS[pathOp].label;
+      byId("path-heading").textContent = OPS[pathOp].label;
+      byId("path-progress").textContent = progress.done + " of " + progress.total + " skills complete";
+
+      const switcher = byId("op-switch");
+      switcher.replaceChildren();
+      Object.keys(OPS).forEach((op) => {
+        const opProgress = skillProgress(op, prefs);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("data-op", op);
+        button.setAttribute("aria-pressed", op === pathOp ? "true" : "false");
+        const name = document.createElement("span");
+        name.textContent = OPS[op].label;
+        const count = document.createElement("span");
+        count.className = "op-count";
+        count.textContent = opProgress.done + "/" + opProgress.total;
+        button.append(name, count);
+        switcher.append(button);
+      });
+
+      const list = byId("path-list");
+      list.replaceChildren();
+      units.forEach((unit, index) => {
+        const state = unitState(pathOp, index, prefs);
+        const item = document.createElement("li");
+        item.className = "path-step shift-" + (index % 4) + (state === "locked" ? " is-locked" : "");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "node is-" + state + (unit.id === pathUnitId ? " is-selected" : "");
+        button.setAttribute("data-unit", unit.id);
+        const stateWord = state === "done" ? "finished" : state === "current" ? "open" : "locked";
+        button.setAttribute("aria-label", unit.title + ", " + stateWord);
+        if (state === "current") button.setAttribute("aria-current", "step");
+        button.setAttribute("aria-pressed", unit.id === pathUnitId ? "true" : "false");
+        const mark = document.createElement("span");
+        mark.className = "node-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = state === "done" ? "✓" : String(index + 1);
+        const label = document.createElement("span");
+        label.className = "node-label";
+        label.textContent = unit.title;
+        button.append(mark, label);
+        item.append(button);
+        list.append(item);
+      });
+
+      const selectedIndex = units.findIndex((unit) => unit.id === pathUnitId);
+      const selected = units[selectedIndex];
+      const state = unitState(pathOp, selectedIndex, prefs);
+      const best = Number(prefs.best[unitKey(pathOp, selected.id)]) || 0;
+      byId("unit-title").textContent = selected.title;
+      byId("unit-detail").textContent = selected.detail;
+      const status = byId("unit-status");
+      const start = byId("unit-start");
+      const testout = byId("unit-testout");
+      testout.hidden = state !== "current";
+      start.disabled = state === "locked";
+      if (state === "done") {
+        start.textContent = "Review";
+        status.textContent = "Finished. Best score: " + best + "%. Review it any time. A lower score will not undo it.";
+      } else if (state === "current") {
+        start.textContent = "Practice";
+        status.textContent = best
+          ? "Best score: " + best + "%. You need " + MASTERY_PERCENT + "% to open the next skill. Another try will not erase this score."
+          : "This skill is open. Practice it, or test out with " + TESTOUT_LENGTH + " problems. " + MASTERY_PERCENT + "% opens the next skill.";
+      } else {
+        start.textContent = "Locked";
+        const previous = units[selectedIndex - 1];
+        status.textContent = "Locked. Finish " + previous.title + " first. Other operations stay open from the list above.";
+      }
+
+      if (options && options.focusNode) {
+        const selectedNode = list.querySelector(".node.is-selected");
+        if (selectedNode) selectedNode.focus();
+      }
+    }
+
+    function paintAssessmentSetup() {
+      const prefs = loadPrefs();
+      const name = prefs.name ? prefs.name + ", " : "";
+      byId("assessment-saved").textContent = "Using settings: " + name + GRADE_LABELS[prefs.grade] + ", " + prefs.seconds + " seconds.";
+    }
+
+    function paintSettingsForm() {
+      const prefs = loadPrefs();
+      byId("setting-name").value = prefs.name;
+      byId("setting-grade").value = prefs.grade;
+      byId("setting-duration").value = String(prefs.seconds);
+      byId("setting-count").value = String(prefs.practiceCount);
+      byId("settings-error").textContent = "";
+    }
+
+    function saveSettings(event) {
+      event.preventDefault();
+      const seconds = Number(byId("setting-duration").value);
+      const count = Number(byId("setting-count").value);
+      const error = byId("settings-error");
+      if (!Number.isInteger(seconds) || seconds < 10 || seconds > 600) {
+        error.textContent = "Enter a duration from 10 to 600 seconds.";
+        return;
+      }
+      if (!Number.isInteger(count) || count < 1 || count > 30) {
+        error.textContent = "Enter a problem amount from 1 to 30.";
+        return;
+      }
+      const prefs = loadPrefs();
+      prefs.name = byId("setting-name").value.trim().slice(0, 40);
+      prefs.grade = byId("setting-grade").value;
+      prefs.seconds = seconds;
+      prefs.practiceCount = count;
+      writeStored(prefs);
+      error.textContent = "";
+      show("home");
+    }
+
+    function addPracticeToGoal(count) {
+      const prefs = loadPrefs();
+      prefs.completedToday = Math.min(DAILY_GOAL, prefs.completedToday + count);
+      writeStored(prefs);
+    }
     const byId = (id) => document.getElementById(id);
 
     let timerId = null;
@@ -939,6 +1759,10 @@
     }
 
     function show(name) {
+      if (name === "home") paintHome();
+      if (name === "path") paintPath();
+      if (name === "setup") paintAssessmentSetup();
+      if (name === "settings") paintSettingsForm();
       screens.forEach((id) => {
         byId(id).hidden = id !== name;
       });
@@ -946,6 +1770,8 @@
       if (name === "practice-results") byId("practice-results-heading").focus();
       if (name === "test") byId("answer").focus();
       if (name === "practice") byId("practice-heading").focus();
+      if (name === "settings") byId("settings-heading").focus();
+      if (name === "path") byId("path-heading").focus();
     }
 
     function record(category, outcome) {
@@ -983,22 +1809,17 @@
 
     function startTest(event) {
       event.preventDefault();
-      const seconds = Number(byId("time-limit").value);
-      const setupError = byId("setup-error");
-      if (!Number.isInteger(seconds) || seconds < 10 || seconds > 600) {
-        setupError.textContent = "Enter a time limit from 10 to 600 seconds.";
-        return;
-      }
-      setupError.textContent = "";
+      const prefs = loadPrefs();
+      const seconds = prefs.seconds;
+      byId("setup-error").textContent = "";
 
-      const gradeSelect = byId("grade");
       const digits = document.querySelector('input[name="digits"]:checked').value;
       settings = {
-        grade: gradeSelect.value,
-        gradeLabel: gradeSelect.selectedOptions[0].textContent,
+        grade: prefs.grade,
+        gradeLabel: GRADE_LABELS[prefs.grade],
         digits: digits,
         seconds: seconds,
-        name: byId("learner-name").value.trim()
+        name: prefs.name
       };
       byId("sheet-name").textContent = settings.name;
       byId("sheet-level").textContent = settings.gradeLabel;
@@ -1128,9 +1949,38 @@
       show("results");
     }
 
-    const PRACTICE_LENGTH = 10;
     let practiceTimer = null;
     let practice = null;
+
+    function operationOf(practiceSession) {
+      return (practiceSession && OPS[practiceSession.operation]) ? practiceSession.operation : "addition";
+    }
+
+    function explainProblem(op, a, b, answer) {
+      if (op === "addition") return explainCount(a, b);
+      if (op === "subtraction") {
+        if (b === 0) return "Subtracting zero leaves a number the same. " + a + " − 0 = " + a + ".";
+        if (b > 12) return a + " − " + b + " = " + answer + ".";
+        const steps = [];
+        for (let i = 1; i <= b; i += 1) steps.push(String(a - i));
+        const noun = b === 1 ? "number" : "numbers";
+        return "Start at " + a + " and count back " + b + " " + noun + ": " + steps.join(", ") + ". So " + a + " − " + b + " = " + answer + ".";
+      }
+      if (op === "multiplication") {
+        if (a === 0 || b === 0) return "Zero groups, or groups of zero, make 0. " + a + " × " + b + " = 0.";
+        if (a === 1 || b === 1) return "Multiplying by one leaves a number the same. " + a + " × " + b + " = " + answer + ".";
+        const groups = Math.min(a, b);
+        const size = Math.max(a, b);
+        if (groups <= 6) {
+          const parts = [];
+          for (let i = 0; i < groups; i += 1) parts.push(String(size));
+          return groups + " groups of " + size + ": " + parts.join(" + ") + " = " + answer + ".";
+        }
+        return a + " × " + b + " = " + answer + ".";
+      }
+      if (b === 1) return "Dividing by one leaves a number the same. " + a + " ÷ 1 = " + a + ".";
+      return a + " split into groups of " + b + " makes " + answer + " groups, because " + answer + " × " + b + " = " + a + ".";
+    }
 
     function explainCount(a, b) {
       const sum = a + b;
@@ -1155,11 +2005,36 @@
       return list;
     }
 
+    function sampleProblems(pool, length) {
+      const items = [];
+      let bag = [];
+      let guard = 0;
+      while (items.length < length && guard < length * 20) {
+        guard += 1;
+        if (bag.length === 0) bag = shuffle(pool.slice());
+        const next = bag.pop();
+        const last = items[items.length - 1];
+        const same = last && last.a === next.a && last.b === next.b;
+        if (same && pool.length > 1 && bag.length > 0) {
+          bag.unshift(next);
+          continue;
+        }
+        items.push({
+          a: next.a,
+          b: next.b,
+          answer: next.answer,
+          choices: choicesFor(next.answer)
+        });
+      }
+      return items;
+    }
+
     function choicesFor(answer) {
       const set = new Set([answer]);
-      [1, -1, 2, -2, 3, -3, 4, -4].forEach((offset) => {
+      const ceiling = Math.max(18, answer + 12);
+      [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 10, -10].forEach((offset) => {
         const value = answer + offset;
-        if (value >= 0 && value <= 18) set.add(value);
+        if (value >= 0 && value <= ceiling) set.add(value);
       });
       const choices = shuffle(Array.from(set));
       const picked = [answer];
@@ -1169,10 +2044,10 @@
       return shuffle(picked);
     }
 
-    function makePracticeSet() {
+    function makePracticeSet(length) {
       const used = new Set();
       const items = [];
-      while (items.length < PRACTICE_LENGTH) {
+      while (items.length < length) {
         const a = randomInt(0, 9);
         const b = randomInt(0, 9);
         const key = a + "+" + b;
@@ -1192,10 +2067,19 @@
     function renderPracticeQuestion() {
       clearPracticeTimer();
       const item = practice.items[practice.index];
+      const length = practice.items.length;
+      const op = operationOf(practice);
       practice.locked = false;
-      byId("practice-count").textContent = "Question " + (practice.index + 1) + " of " + PRACTICE_LENGTH;
+      const modeLabel = { practice: "Practice", review: "Review", testout: "Test out" }[practice.mode] || "Practice";
+      byId("practice-subject").textContent = "Math · " + modeLabel + " · " + OPS[op].label;
+      byId("practice-heading").textContent = practice.unitTitle || "One digit by one digit";
+      byId("practice-length-label").textContent = (practice.unitId ? modeLabel + " · " : "") + length + " " + questionWord(length);
+      byId("practice-count").textContent = "Question " + (practice.index + 1) + " of " + length;
       byId("practice-a").textContent = String(item.a);
       byId("practice-b").textContent = String(item.b);
+      byId("practice-sign").textContent = OPS[op].sign;
+      byId("practice-expr").classList.toggle("is-wide", item.a > 9 || item.b > 9 || item.answer > 18);
+      byId("practice-home").textContent = practice.unitId ? "Back to path" : "Home";
       const mark = byId("practice-mark");
       mark.textContent = "?";
       mark.className = "num";
@@ -1205,7 +2089,7 @@
       feedback.hidden = true;
       feedback.classList.remove("good", "bad");
       byId("practice-next").hidden = true;
-      byId("practice-spoken").textContent = "What is " + item.a + " plus " + item.b + "?";
+      byId("practice-spoken").textContent = "What is " + item.a + " " + OPS[op].word + " " + item.b + "?";
 
       const grid = byId("option-grid");
       grid.replaceChildren();
@@ -1223,6 +2107,9 @@
       if (!practice || practice.locked) return;
       practice.locked = true;
       const item = practice.items[practice.index];
+      const op = operationOf(practice);
+      const sign = OPS[op].sign;
+      const word = OPS[op].word;
       const correct = value === item.answer;
       byId("option-grid").querySelectorAll("button").forEach((choice) => {
         choice.disabled = true;
@@ -1240,13 +2127,13 @@
       if (correct) {
         practice.correct += 1;
         byId("practice-feedback-title").textContent = "Correct";
-        byId("practice-feedback-body").textContent = item.a + " + " + item.b + " = " + item.answer + ".";
-        byId("practice-spoken").textContent = "Correct. " + item.a + " plus " + item.b + " is " + item.answer + ".";
+        byId("practice-feedback-body").textContent = item.a + " " + sign + " " + item.b + " = " + item.answer + ".";
+        byId("practice-spoken").textContent = "Correct. " + item.a + " " + word + " " + item.b + " is " + item.answer + ".";
         practiceTimer = setTimeout(advancePractice, 1100);
         return;
       }
 
-      const explanation = explainCount(item.a, item.b);
+      const explanation = explainProblem(op, item.a, item.b, item.answer);
       practice.missed.push({ a: item.a, b: item.b, answer: item.answer, chosen: value, explanation });
       byId("practice-feedback-title").textContent = "Not quite";
       byId("practice-feedback-body").textContent = "The answer is " + item.answer + ". " + explanation;
@@ -1272,10 +2159,44 @@
     function renderPracticeResults() {
       const correct = practice.correct;
       const total = practice.items.length;
+      if (!practice.counted) {
+        practice.counted = true;
+        addPracticeToGoal(total);
+      }
       byId("practice-score-correct").textContent = String(correct);
       byId("practice-score-total").textContent = String(total);
+      byId("practice-results-meta").textContent = "One digit by one digit · " + total + " " + questionWord(total);
       const percent = Math.round((100 * correct) / total);
       byId("practice-score-percent").textContent = percent + "% correct";
+      const op = operationOf(practice);
+      const modeLabel = { practice: "Practice", review: "Review", testout: "Test out" }[practice.mode] || "Practice";
+      byId("practice-results-subject").textContent = "Math · " + modeLabel + " · " + OPS[op].label;
+      if (practice.unitTitle) {
+        byId("practice-results-meta").textContent = practice.unitTitle + " · " + total + " " + questionWord(total);
+      }
+      const mastery = byId("practice-mastery");
+      const backPath = byId("practice-back-path");
+      if (practice.unitId) {
+        if (!practice.scored) {
+          practice.scored = true;
+          practice.outcome = saveUnitScore(practice.operation, practice.unitId, percent);
+        }
+        const outcome = practice.outcome;
+        backPath.hidden = false;
+        if (outcome.newly) {
+          mastery.textContent = "Skill complete. " + percent + "% opens the next skill on this path. Other operations were already open.";
+        } else if (outcome.passed) {
+          mastery.textContent = "This skill stays complete. This try scored " + percent + "%. Your best is " + outcome.best + "%.";
+        } else if (isMastered(loadPrefs(), practice.operation, practice.unitId)) {
+          mastery.textContent = "This skill stays complete. This try scored " + percent + "%. A miss does not take it away. Your best is " + outcome.best + "%.";
+        } else {
+          mastery.textContent = percent + "% this time. " + MASTERY_PERCENT + "% opens the next skill. This score is saved, and nothing you already finished is lost.";
+        }
+      } else {
+        mastery.textContent = "";
+        backPath.hidden = true;
+      }
+      paintGoal("practice-goal-status", "practice-goal-fill");
       const note = byId("bank-note");
       const list = byId("missed-list");
       list.replaceChildren();
@@ -1293,7 +2214,7 @@
         item.className = "bank-item";
         const equation = document.createElement("span");
         equation.className = "bank-eq";
-        equation.textContent = miss.a + " + " + miss.b + " = " + miss.answer;
+        equation.textContent = miss.a + " " + OPS[op].sign + " " + miss.b + " = " + miss.answer;
         const yours = document.createElement("span");
         yours.className = "bank-yours";
         yours.textContent = "Your answer: " + miss.chosen;
@@ -1315,12 +2236,46 @@
         return;
       }
       error.textContent = "";
+      const length = loadPrefs().practiceCount;
       practice = {
-        items: makePracticeSet(),
+        items: makePracticeSet(length),
         index: 0,
         correct: 0,
         missed: [],
-        locked: false
+        locked: false,
+        counted: false,
+        scored: false,
+        operation: "addition"
+      };
+      renderPracticeQuestion();
+      show("practice");
+    }
+
+    function startUnit(op, unitId, mode) {
+      const prefs = loadPrefs();
+      const units = PATHS[op];
+      const index = units.findIndex((unit) => unit.id === unitId);
+      if (index < 0) return;
+      const state = unitState(op, index, prefs);
+      if (state === "locked") return;
+      if (mode === "testout" && state !== "current") return;
+      const pool = UNIT_POOLS[unitId];
+      if (!pool || pool.length === 0) return;
+      const length = mode === "testout" ? TESTOUT_LENGTH : prefs.practiceCount;
+      pathOp = op;
+      pathUnitId = unitId;
+      practice = {
+        items: sampleProblems(pool, length),
+        index: 0,
+        correct: 0,
+        missed: [],
+        locked: false,
+        counted: false,
+        scored: false,
+        operation: op,
+        unitId: unitId,
+        unitTitle: units[index].title,
+        mode: mode
       };
       renderPracticeQuestion();
       show("practice");
@@ -1328,7 +2283,20 @@
 
     function leavePractice() {
       clearPracticeTimer();
-      show("home");
+      if (practice && practice.unitId) show("path");
+      else show("home");
+    }
+
+    function openOperation(op) {
+      if (!PATHS[op]) return;
+      pathOp = op;
+      pathUnitId = null;
+      show("path");
+    }
+
+    function selectedUnitAction(mode) {
+      if (!pathUnitId) return;
+      startUnit(pathOp, pathUnitId, mode);
     }
 
     byId("setup-form").addEventListener("submit", startTest);
@@ -1337,15 +2305,54 @@
     byId("exit").addEventListener("click", () => finish("exit"));
     byId("again").addEventListener("click", () => show("setup"));
     byId("go-challenge").addEventListener("click", () => show("setup"));
-    byId("go-practice").addEventListener("click", () => show("practice-setup"));
+    byId("go-settings").addEventListener("click", () => show("settings"));
+    byId("op-grid").addEventListener("click", (event) => {
+      const card = event.target.closest("[data-op]");
+      if (!card) return;
+      openOperation(card.getAttribute("data-op"));
+    });
+    byId("op-switch").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-op]");
+      if (!button) return;
+      pathOp = button.getAttribute("data-op");
+      pathUnitId = null;
+      paintPath();
+      byId("path-heading").focus();
+    });
+    byId("path-list").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-unit]");
+      if (!button) return;
+      pathUnitId = button.getAttribute("data-unit");
+      paintPath({ focusNode: true });
+    });
+    byId("path-home").addEventListener("click", () => show("home"));
+    byId("path-settings").addEventListener("click", () => show("settings"));
+    byId("unit-start").addEventListener("click", () => {
+      const prefs = loadPrefs();
+      const index = PATHS[pathOp].findIndex((unit) => unit.id === pathUnitId);
+      if (index < 0) return;
+      const state = unitState(pathOp, index, prefs);
+      if (state === "locked") return;
+      selectedUnitAction(state === "done" ? "review" : "practice");
+    });
+    byId("unit-testout").addEventListener("click", () => selectedUnitAction("testout"));
     byId("setup-home").addEventListener("click", () => show("home"));
+    byId("setup-settings").addEventListener("click", () => show("settings"));
     byId("results-home").addEventListener("click", () => show("home"));
     byId("practice-form").addEventListener("submit", startPractice);
     byId("practice-setup-home").addEventListener("click", () => show("home"));
+    byId("practice-setup-settings").addEventListener("click", () => show("settings"));
+    byId("settings-form").addEventListener("submit", saveSettings);
+    byId("settings-home").addEventListener("click", () => show("home"));
+    paintHome();
     byId("practice-next").addEventListener("click", advancePractice);
     byId("practice-home").addEventListener("click", leavePractice);
     byId("practice-results-home").addEventListener("click", () => show("home"));
-    byId("practice-again").addEventListener("click", () => show("practice-setup"));
+    byId("practice-back-path").addEventListener("click", () => show("path"));
+    byId("practice-again").addEventListener("click", () => {
+      if (practice && practice.unitId) startUnit(practice.operation, practice.unitId, practice.mode);
+      else show("practice-setup");
+    });
   </script>
 </body>
 </html>
